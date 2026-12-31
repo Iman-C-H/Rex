@@ -4,7 +4,6 @@
   "description": "Rekenen in groep 3 met een dino: niveau M3 en E3.",
   "background_color": "#8edcf2",
   "theme_color": "#8edcf2",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

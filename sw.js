@@ -1,6 +1,6 @@
 // Service worker: de app werkt ook zonder internet.
 // Zelfde origin als je andere apps op GitHub Pages: ruim dus alleen eigen caches op.
-const APP='rex-',CACHE=APP+'5d6f4785';
+const APP='rex-',CACHE=APP+'c403f2ea';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith(APP)&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
